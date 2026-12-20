@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regulaite"
+version = "1.0.0"
+description = "AI-driven legal document auditor combining multi-agent analysis, Z3 SMT formal contradiction proofs, and RAG grounding."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shashank J", email = "shashankshashi831431@gmail.com" }]
+keywords = ["legal-tech", "z3", "formal-verification", "rag", "fastapi", "cli"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.6",
+  "python-multipart>=0.0.9",
+  "python-dotenv>=1.0.1",
+  "PyMuPDF>=1.24.11",
+  "z3-solver>=4.13.0",
+  "numpy>=1.26.4",
+  "networkx>=3.3",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40.0"]
+embeddings = ["sentence-transformers>=2.7.0"]
+dev = ["httpx>=0.27.0", "requests>=2.31.0"]
+
+[project.urls]
+Homepage = "https://github.com/Shashankcodelover/RegulAIte"
+Repository = "https://github.com/Shashankcodelover/RegulAIte"
+Issues = "https://github.com/Shashankcodelover/RegulAIte/issues"
+
+[project.scripts]
+regulaite = "backend.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["backend*"]

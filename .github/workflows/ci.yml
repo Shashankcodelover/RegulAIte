@@ -21,11 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install backend test dependencies
-        run: python -m pip install --upgrade pip && pip install fastapi==0.115.0 uvicorn==0.30.6 python-multipart==0.0.9 python-dotenv==1.0.1 PyMuPDF==1.24.11 z3-solver==4.13.0 numpy==1.26.4 networkx==3.3 httpx requests pydantic
-      - name: Check Python syntax
-        run: python -m compileall -q app.py mock_data.py backend scripts tests
-      - name: Run Python unit, Z3 logic, and FastAPI endpoint tests
+      - name: Install backend test dependencies and editable package
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install fastapi==0.115.0 uvicorn==0.30.6 python-multipart==0.0.9 python-dotenv==1.0.1 PyMuPDF==1.24.11 z3-solver==4.13.0 numpy==1.26.4 networkx==3.3 httpx requests pydantic
+          pip install --no-deps --no-build-isolation -e .
+      - name: Check Python syntax and CLI entrypoint
+        run: |
+          python -m compileall -q app.py mock_data.py backend scripts tests
+          regulaite --help
+      - name: Run Python unit, Z3 logic, CLI, and FastAPI endpoint tests
         run: |
           python -m unittest discover -s tests -v
           python -m unittest test_fifty_user_cases.py -v
