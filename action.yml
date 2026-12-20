@@ -1,0 +1,66 @@
+name: "RegulAIte Contract Auditor"
+description: "Audit legal/policy documents in CI with deterministic risk scoring and Z3 SMT contradiction proofs."
+author: "Shashank J"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  file:
+    description: "Path to the contract or policy file to audit (e.g. .txt, .pdf)."
+    required: true
+  max-risk:
+    description: "Fail the check if overall_risk_score exceeds this value (0-100)."
+    required: false
+    default: ""
+  fail-on-contradiction:
+    description: "Fail the check if Z3 detects any formal contradiction (true/false)."
+    required: false
+    default: "true"
+  python-version:
+    description: "Python version to use."
+    required: false
+    default: "3.11"
+
+outputs:
+  report-path:
+    description: "Path to the generated JSON audit report."
+    value: ${{ steps.audit.outputs.report-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install RegulAIte
+      shell: bash
+      run: pip install --no-cache-dir "${{ github.action_path }}"
+
+    - name: Run RegulAIte audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_MAX_RISK: ${{ inputs.max-risk }}
+        INPUT_FAIL_ON_CONTRADICTION: ${{ inputs.fail-on-contradiction }}
+      run: |
+        set -euo pipefail
+        REPORT="${RUNNER_TEMP}/regulaite-report.json"
+        ARGS=("audit" "$INPUT_FILE" "--json")
+        if [[ -n "$INPUT_MAX_RISK" ]]; then
+          ARGS+=("--max-risk" "$INPUT_MAX_RISK")
+        fi
+        if [[ "$INPUT_FAIL_ON_CONTRADICTION" == "true" ]]; then
+          ARGS+=("--fail-on-contradiction")
+        fi
+        echo "report-path=$REPORT" >> "$GITHUB_OUTPUT"
+        set +e
+        regulaite "${ARGS[@]}" > "$REPORT"
+        CODE=$?
+        set -e
+        cat "$REPORT"
+        exit "$CODE"

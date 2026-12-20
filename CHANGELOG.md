@@ -7,6 +7,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Installable Python CLI and library packaging (`pyproject.toml`, `regulaite = "backend.cli:main"`).
+- Reusable composite GitHub Action (`action.yml`) for running deterministic risk and Z3 contradiction gates in CI.
 - GitHub Actions PyPI Trusted Publishing workflow (`.github/workflows/publish.yml`) using OIDC (`id-token: write`) with `twine check --strict`.
 - CLI usage documentation in `README.md`.
 
