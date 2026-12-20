@@ -8,7 +8,7 @@ export default function TermsPage() {
       <p>By accessing RegulAIte, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you may not access the service.</p>
 
       <h2 style={{ marginTop: "2rem", marginBottom: "1rem" }}>2. Use License</h2>
-      <p>Permission is granted to temporarily download one copy of the materials (information or software) on RegulAIte's website for personal, non-commercial transitory viewing only.</p>
+      <p>Permission is granted to temporarily download one copy of the materials (information or software) on RegulAIte&apos;s website for personal, non-commercial transitory viewing only.</p>
 
       <h2 style={{ marginTop: "2rem", marginBottom: "1rem" }}>3. Disclaimer</h2>
       <p>The materials on RegulAIte are provided on an 'as is' basis. RegulAIte makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights. <strong>RegulAIte is not a law firm and does not provide legal advice.</strong></p>
