@@ -297,6 +297,18 @@ regulaite audit path/to/contract.txt --json --max-risk 40 --fail-on-contradictio
 cat contract.txt | regulaite audit - --json
 ```
 
+### Reusable GitHub Action
+
+Run deterministic contract & Z3 contradiction gates directly in any repository's CI:
+
+```yaml
+- uses: Shashankcodelover/RegulAIte@v1.0.1
+  with:
+    file: path/to/contract.txt
+    max-risk: '40'
+    fail-on-contradiction: 'true'
+```
+
 ---
 
 ## 📁 Git Configuration & Readiness
