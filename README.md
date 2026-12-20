@@ -261,8 +261,8 @@ To deploy **RegulAIte-AI** to production for B2B enterprise consumption, you hav
 You can deploy both servers on a single standard cloud instance (e.g. AWS EC2, DigitalOcean Droplet, GCP VM) running Linux (Ubuntu 22.04 LTS):
 1. **Clone & Setup**:
    ```bash
-   git clone https://github.com/Shashankcodelover/regulaite-ai.git
-   cd regulaite-ai
+   git clone https://github.com/Shashankcodelover/RegulAIte.git
+   cd RegulAIte
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
@@ -281,9 +281,20 @@ RegulAIte is fully Docker-compatible. You can run it via a simple multi-containe
 
 ---
 
+## 💻 Installable CLI (`regulaite`)
+
+RegulAIte is packaged as an installable Python CLI and library (`pyproject.toml`):
+
+```bash
+pip install -e .
+regulaite audit path/to/contract.txt --json
+regulaite audit path/to/contract.txt --json --max-risk 40 --fail-on-contradiction
+cat contract.txt | regulaite audit - --json
+```
+
+---
+
 ## 📁 Git Configuration & Readiness
 
-The repository is configured with a thorough `.gitignore` excluding all local cache files (`__pycache__`), virtual environments (`.venv`), temporary user configuration settings (`.env`), system files, and dynamic PDF uploads. It is **100% clean and ready to push** to your remote GitHub repository!
-
-<!-- QA visual polish applied -->
+The repository is configured with a thorough `.gitignore` excluding all local cache files (`__pycache__`), virtual environments (`.venv`), temporary user configuration settings (`.env`), system files, and dynamic PDF uploads.
 
