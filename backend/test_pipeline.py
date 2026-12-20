@@ -118,10 +118,16 @@ async def main():
     if missing_keys:
         print(f"\n[ERR] PIPELINE TEST FAILED — missing keys: {missing_keys}")
         sys.exit(1)
-    else:
-        print("\n" + "=" * 60)
-        print("PIPELINE TEST OK")
-        print("=" * 60)
+
+    assert result["overall_risk_score"] >= 50, (
+        f"Expected high-risk score >= 50 for hazardous sample contract, got {result['overall_risk_score']}"
+    )
+    assert len(result["contradictions"]) >= 1, "Expected at least 1 Z3 contradiction in sample contract"
+    assert len(result["violations"]) >= 1, "Expected at least 1 regulatory violation in sample contract"
+
+    print("\n" + "=" * 60)
+    print("PIPELINE TEST OK")
+    print("=" * 60)
 
 
 if __name__ == "__main__":

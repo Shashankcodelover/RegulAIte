@@ -173,8 +173,12 @@ def _compute_completeness(clauses: List[Dict[str, Any]]) -> int:
     return int((found / total) * 100)
 
 
-def _compute_overall_risk(clauses: List[Dict[str, Any]]) -> int:
-    """Weighted average risk score — longer clauses get more weight."""
+def _compute_overall_risk(
+    clauses: List[Dict[str, Any]],
+    contradictions: Optional[List[Dict[str, Any]]] = None,
+    violations: Optional[List[Dict[str, Any]]] = None,
+) -> int:
+    """Compute overall risk score (0-100) from clause risk, formal contradictions, and violations."""
     if not clauses:
         return 0
     total_weight = 0
@@ -184,7 +188,24 @@ def _compute_overall_risk(clauses: List[Dict[str, Any]]) -> int:
         score = c.get("risk_score", 0)
         weighted_sum += score * weight
         total_weight += weight
-    return int(weighted_sum / total_weight) if total_weight > 0 else 0
+    weighted_avg = (weighted_sum / total_weight) if total_weight > 0 else 0.0
+
+    nonzero_scores = sorted(
+        (c.get("risk_score", 0) for c in clauses if c.get("risk_score", 0) > 0),
+        reverse=True,
+    )
+    max_score = nonzero_scores[0] if nonzero_scores else 0.0
+    top_risk_avg = sum(nonzero_scores[:3]) / len(nonzero_scores[:3]) if nonzero_scores else 0.0
+    base_score = 0.15 * weighted_avg + 0.20 * top_risk_avg + 0.65 * max_score
+
+    contradiction_weights = {"Critical": 15, "High": 10, "Medium": 6, "Low": 2}
+    contradiction_penalty = min(
+        24,
+        sum(contradiction_weights.get(str(c.get("severity", "Medium")), 5) for c in (contradictions or [])),
+    )
+    violation_penalty = min(18, len(violations or []) * 4)
+
+    return min(100, int(round(base_score + contradiction_penalty + violation_penalty)))
 
 
 _SUMMARY_PROMPT = """You are a legal analyst. Write a 2-sentence executive summary of the main risks in this contract.
@@ -359,7 +380,7 @@ async def run_pipeline(
     rag.index(clauses)
 
     # ── Assemble metrics ───────────────────────────────────────────────────
-    overall_risk = _compute_overall_risk(clauses)
+    overall_risk = _compute_overall_risk(clauses, contradictions, violations)
     completeness = _compute_completeness(clauses)
     party_bias, party_bias_label = _compute_party_bias(clauses)
     missing_clauses = _check_missing_clauses(clauses)
