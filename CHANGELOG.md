@@ -3,7 +3,7 @@
 All notable changes to **RegulAIte** are documented in this file.
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - Unreleased
+## [1.0.1] - 2026-12-21
 
 ### Added
 - Installable Python CLI and library packaging (`pyproject.toml`, `regulaite = "backend.cli:main"`).
